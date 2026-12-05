@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Next Level — Web Development</title>
+
+  <!-- Google Font: Outfit (Sole Typeface — Light 300, Regular 400, Medium 500) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       STRICT MONOCHROME EDITORIAL DESIGN TOKENS (ZERO BLUE)
+       ========================================================================= */
+    :root {
+      --bg-obsidian: #070707;
+      --bg-charcoal: #111111;
+      --text-primary: #F4F4F4;
+      --text-secondary: #9A9A9A;
+      --text-brand: #E8E8E8;
+      --text-muted: #7E7E7E;
+      --hairline: rgba(255, 255, 255, 0.12);
+      --hairline-strong: rgba(255, 255, 255, 0.28);
+      --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      overflow-x: clip;
+      background-color: var(--bg-obsidian);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    ::selection {
+      background: #F4F4F4;
+      color: #070707;
+    }
+
+    /* =========================================================================
+       FIXED FULL-SCREEN WEBGL2 MOTION CANVAS + CSS MONOCHROME FALLBACK
+       ========================================================================= */
+    .fallback-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--bg-obsidian);
+      background-image:
+        linear-gradient(180deg, rgba(7, 7, 7, 0.86) 0%, rgba(7, 7, 7, 0.25) 42%, rgba(7, 7, 7, 0.94) 100%),
+        url('GEM_PHOTO_409F2109-ECF5-4A6B-BFF0-57638D680ACB_L0_001_recent_photo_9D482312-B1F0-4362-BC4B-6A669F656296.jpg');
+      background-size: cover;
+      background-position: 50% 34%;
+      filter: grayscale(100%) contrast(1.25) brightness(0.66);
+      opacity: 1;
+      transition: opacity 0.8s var(--ease-editorial);
+    }
+
+    .fallback-backdrop.is-webgl-ready {
+      opacity: 0;
+    }
+
+    #mountain-gl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* =========================================================================
+       MINIMAL FIXED HEADER (WORDMARK LEFT + CLEAN LINKS RIGHT)
+       ========================================================================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(22px, 3.2vw, 40px) clamp(24px, 5vw, 68px);
+      pointer-events: none;
+    }
+
+    .header-wordmark {
+      pointer-events: auto;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      color: var(--text-brand);
+      opacity: 0.88;
+      transition: opacity 0.3s var(--ease-editorial);
+    }
+
+    .header-wordmark:hover {
+      opacity: 1;
+    }
+
+    .top-nav {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: clamp(20px, 2.8vw, 36px);
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      color: var(--text-secondary);
+      transition: color 0.3s var(--ease-editorial);
+    }
+
+    .top-nav a:hover,
+    .top-nav a:focus-visible {
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    /* =========================================================================
+       MAIN CONTENT FOREGROUND
+       ========================================================================= */
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =========================================================================
+       HERO SECTION (100svh EXACT EDITORIAL POSTER COMPOSITION)
+       ========================================================================= */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      height: 100svh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(68px, 9.5vh, 108px) clamp(24px, 5vw, 68px) clamp(40px, 6.5vh, 76px);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding-top: clamp(8px, 1.8vh, 24px);
+    }
+
+    .hero-display {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: clamp(3.2rem, 8.8vw, 7.8rem);
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      user-select: none;
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.72);
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      width: 100%;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      max-width: 280px;
+    }
+
+    .brand-emblem {
+      width: 22px;
+      height: 22px;
+      display: block;
+      color: var(--text-primary);
+      opacity: 0.92;
+    }
+
+    .brand-title {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.25;
+      letter-spacing: -0.005em;
+      color: var(--text-brand);
+    }
+
+    .brand-desc {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 266px;
+    }
+
+    .hero-bottom-right {
+      text-align: right;
+    }
+
+    /* =========================================================================
+       BELOW THE FOLD — ULTRA-MINIMAL EDITORIAL SECTIONS
+       ========================================================================= */
+    .editorial-band {
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 7, 7, 0.62) 0%,
+        rgba(7, 7, 7, 0.92) 18%,
+        rgba(17, 17, 17, 0.96) 100%
+      );
+    }
+
+    .section {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: clamp(88px, 12vw, 152px) clamp(24px, 5vw, 68px);
+    }
+
+    .section + .section {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    /* Subtle scroll-triggered fade-up reveals */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* 1. Selected Work (#work) — 3-item editorial index */
+    .work-index {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .work-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr auto;
+      align-items: baseline;
+      gap: 24px;
+      padding: clamp(24px, 3.2vw, 36px) 0;
+      border-bottom: 1px solid var(--hairline);
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.3s var(--ease-editorial), transform 0.35s var(--ease-editorial), border-color 0.35s ease;
+    }
+
+    .work-index:hover .work-row {
+      opacity: 0.4;
+    }
+
+    .work-index .work-row:hover {
+      opacity: 1;
+      transform: translateX(10px);
+      border-bottom-color: var(--hairline-strong);
+    }
+
+    .work-name {
+      font-weight: 400;
+      font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .work-scope {
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .work-year {
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 2. Approach / Capabilities (#approach) — 3-column typographic breakdown */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(32px, 5vw, 64px);
+      padding-top: 12px;
+    }
+
+    .approach-col {
+      border-top: 1px solid var(--hairline);
+      padding-top: 24px;
+    }
+
+    .approach-num {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .approach-title {
+      font-weight: 400;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .approach-desc {
+      font-weight: 300;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    /* 3. Contact (#contact) */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(44px, 7vw, 110px);
+      align-items: start;
+    }
+
+    .contact-heading {
+      font-weight: 300;
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 300;
+      font-size: 17px;
+      color: var(--text-secondary);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--hairline-strong);
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .contact-email:hover {
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
+
+    .minimal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 11.5px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 10px 0 12px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 300;
+      outline: none;
+      border-radius: 0;
+      transition: border-color 0.25s ease;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(140, 140, 140, 0.55);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-bottom-color: var(--text-primary);
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .form-status {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--text-muted);
+      min-height: 20px;
+    }
+
+    .form-status.is-error {
+      color: #D8D8D8;
+    }
+
+    .submit-btn {
+      background: var(--text-primary);
+      color: var(--bg-obsidian);
+      border: 1px solid var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 12px 28px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .submit-btn:hover {
+      background: transparent;
+      color: var(--text-primary);
+    }
+
+    .form-confirmation {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+    }
+
+    .form-confirmation.is-visible {
+      display: flex;
+    }
+
+    .confirm-title {
+      font-weight: 400;
+      font-size: 20px;
+      color: var(--text-primary);
+    }
+
+    .confirm-copy {
+      font-weight: 300;
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 380px;
+    }
+
+    .text-link-btn {
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--hairline-strong);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 300;
+      padding-bottom: 2px;
+      cursor: pointer;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .text-link-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
+
+    /* 4. Minimal Footer */
+    .site-footer {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px clamp(24px, 5vw, 68px) 52px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    .site-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .site-footer a:hover {
+      color: var(--text-primary);
+    }
+
+    /* =========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================= */
+    @media (max-width: 860px) {
+      .hero-bottom {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 36px;
+      }
+
+      .hero-bottom-right {
+        align-self: flex-end;
+      }
+
+      .approach-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .work-row {
+        grid-template-columns: 1fr auto;
+        gap: 6px 16px;
+      }
+
+      .work-scope {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero {
+        padding-top: 76px;
+        padding-bottom: 36px;
+      }
+
+      .form-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       FIXED MONOCHROME WEBGL2 MOUNTAIN MOTION CANVAS + FALLBACK
+       ========================================================================= -->
+  <div class="fallback-backdrop" id="fallback-backdrop" aria-hidden="true"></div>
+  <canvas id="mountain-gl-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================================
+       MINIMAL FIXED HEADER
+       ========================================================================= -->
+  <header class="site-header">
+    <a href="#top" class="header-wordmark">Next Level</a>
+    <nav class="top-nav" aria-label="Primary Navigation">
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- =======================================================================
+         HERO SECTION (100svh LUXURY EDITORIAL POSTER LAYOUT)
+         ======================================================================= -->
+    <section class="hero" aria-label="Next Level Web Development">
+      <div class="hero-top">
+        <h1 class="hero-display">The science</h1>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="hero-meta">
+          <!-- Minimalist Open-Arc White Stroke Emblem -->
+          <svg class="brand-emblem" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5.5 9.5C5.5 14.2 8.4 18 12 18C15.6 18 18.5 14.2 18.5 9.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" />
+          </svg>
+
+          <div class="brand-title">
+            Next Level<br />
+            Web Development
+          </div>
+
+          <p class="brand-desc">
+            Web engineering crafted to elevate your brand's architecture, hold steady under scale, and keep every interaction feeling unmistakably refined.
+          </p>
+        </div>
+
+        <div class="hero-bottom-right">
+          <div class="hero-display" aria-hidden="true">of the web</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         BELOW THE FOLD — ULTRA-MINIMAL EDITORIAL SECTIONS
+         ======================================================================= -->
+    <div class="editorial-band">
+
+      <!-- 1. Selected Work -->
+      <section class="section reveal" id="work">
+        <div class="section-kicker">Selected Work</div>
+        <div class="work-index">
+          <a href="#contact" class="work-row">
+            <span class="work-name">Vespera Systems</span>
+            <span class="work-scope">Spatial Commerce &amp; Architecture</span>
+            <span class="work-year">2026</span>
+          </a>
+
+          <a href="#contact" class="work-row">
+            <span class="work-name">Kestrel Labs</span>
+            <span class="work-scope">Institutional Web Platform</span>
+            <span class="work-year">2026</span>
+          </a>
+
+          <a href="#contact" class="work-row">
+            <span class="work-name">Monolith Studio</span>
+            <span class="work-scope">Interactive WebGL Showcase</span>
+            <span class="work-year">2025</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. Approach / Capabilities -->
+      <section class="section reveal" id="approach">
+        <div class="section-kicker">Approach</div>
+        <div class="approach-grid">
+          <div class="approach-col">
+            <span class="approach-num">01</span>
+            <h2 class="approach-title">Architecture</h2>
+            <p class="approach-desc">
+              Resilient full-stack platforms, headless commerce, and globally distributed edge infrastructure engineered for clarity and longevity.
+            </p>
+          </div>
+
+          <div class="approach-col">
+            <span class="approach-num">02</span>
+            <h2 class="approach-title">Motion &amp; Craft</h2>
+            <p class="approach-desc">
+              Restrained interactive shaders, tactile choreography, and bespoke design systems that command attention without visual noise.
+            </p>
+          </div>
+
+          <div class="approach-col">
+            <span class="approach-num">03</span>
+            <h2 class="approach-title">Performance</h2>
+            <p class="approach-desc">
+              Sub-second rendering pipelines, disciplined asset budgets, and uncompromising technical craft across desktop and mobile.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Contact -->
+      <section class="section reveal" id="contact">
+        <div class="section-kicker">Contact</div>
+        <div class="contact-grid">
+          <div>
+            <h2 class="contact-heading">Start a<br />project</h2>
+            <a href="mailto:hello@nextlevel.studio" class="contact-email">hello@nextlevel.studio</a>
+          </div>
+
+          <div>
+            <form class="minimal-form" id="inquiry-form" novalidate>
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" placeholder="Your name" required />
+              </div>
+
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" placeholder="name@company.com" required />
+              </div>
+
+              <div class="field">
+                <label for="brief">Project Scope</label>
+                <textarea id="brief" name="brief" placeholder="Scope, timeline, and objectives" required></textarea>
+              </div>
+
+              <div class="form-footer">
+                <span class="form-status" id="form-status" role="alert"></span>
+                <button type="submit" class="submit-btn">Send Inquiry</button>
+              </div>
+            </form>
+
+            <div class="form-confirmation" id="form-confirmation">
+              <div class="confirm-title">Inquiry received.</div>
+              <p class="confirm-copy" id="confirm-copy"></p>
+              <button type="button" class="text-link-btn" id="reset-form-btn">Send another message</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Minimal Footer -->
+      <footer class="site-footer">
+        <span>&copy; 2026 Next Level Web Development</span>
+        <a href="#top">Back to top</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       APPLICATION SCRIPT: WEBGL2 FLUID + 2.5D DEPTH MOUNTAIN ENGINE + UI
+       ========================================================================= -->
+  <script>
+    (function () {
+      /* =======================================================================
+         TOP-LEVEL TWEAKABLE CONFIGURATION
+         ======================================================================= */
+      const CONFIG = {
+        imageSrc: 'GEM_PHOTO_409F2109-ECF5-4A6B-BFF0-57638D680ACB_L0_001_recent_photo_9D482312-B1F0-4362-BC4B-6A669F656296.jpg',
+        fluid: {
+          simResDesktop: 256,
+          simResMobile: 128,
+          pressureIterations: 18,
+          curlStrength: 24.0,
+          velocityDissipation: 0.978,
+          dyeDissipation: 0.962,
+          splatRadius: 0.0028,
+          splatForce: 6.2,
+          burstForce: 8.5,
+          refractionStrength: 0.042,
+          mistWakeStrength: 0.24
+        },
+        depth: {
+          parallaxStrength: 0.026,
+          pointerDamping: 4.0,
+          scrollDamping: 4.2,
+          breathingAmp: 0.012
+        },
+        wind: {
+          ambientSpeed: 0.16,
+          spindriftStrength: 0.18
+        },
+        grade: {
+          contrast: 1.32,
+          brightness: 0.96,
+          skySuppression: 2.8
+        }
+      };
+
+      const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const MAX_DPR = () => Math.min(window.devicePixelRatio || 1, 2);
+
+      const STATE = {
+        visible: !document.hidden,
+        pointerTarget: { x: 0, y: 0 },
+        pointerSmooth: { x: 0, y: 0 },
+        pointerUV: { x: 0.5, y: 0.5 },
+        lastPointerUV: { x: 0.5, y: 0.5, active: false },
+        pendingSplats: [],
+        pendingBursts: [],
+        scrollTarget: 0,
+        scrollSmooth: 0
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        STATE.visible = !document.hidden;
+      });
+
+      /* =======================================================================
+         UNIFIED WINDOW POINTER & TAP TRACKING (NON-BLOCKING)
+         ======================================================================= */
+      window.addEventListener('pointermove', (e) => {
+        const w = Math.max(window.innerWidth, 1);
+        const h = Math.max(window.innerHeight, 1);
+        const u = e.clientX / w;
+        const v = 1.0 - e.clientY / h;
+
+        STATE.pointerTarget.x = u * 2.0 - 1.0;
+        STATE.pointerTarget.y = v * 2.0 - 1.0;
+
+        if (STATE.lastPointerUV.active) {
+          const dx = (u - STATE.lastPointerUV.x) * CONFIG.fluid.splatForce;
+          const dy = (v - STATE.lastPointerUV.y) * CONFIG.fluid.splatForce;
+          if (Math.hypot(dx, dy) > 0.0004) {
+            STATE.pendingSplats.push({ x: u, y: v, dx, dy });
+            if (STATE.pendingSplats.length > 10) STATE.pendingSplats.shift();
+          }
+        }
+        STATE.lastPointerUV = { x: u, y: v, active: true };
+        STATE.pointerUV = { x: u, y: v };
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        const w = Math.max(window.innerWidth, 1);
+        const h = Math.max(window.innerHeight, 1);
+        const u = e.clientX / w;
+        const v = 1.0 - e.clientY / h;
+        STATE.pointerTarget.x = u * 2.0 - 1.0;
+        STATE.pointerTarget.y = v * 2.0 - 1.0;
+        STATE.lastPointerUV = { x: u, y: v, active: true };
+        STATE.pendingBursts.push({ x: u, y: v });
+      }, { passive: true });
+
+      /* =======================================================================
+         WEBGL2 NAVIER-STOKES FLUID + 2.5D DEPTH MOUNTAIN COMPOSITE ENGINE
+         ======================================================================= */
+      function initMountainWebGL() {
+        const canvas = document.getElementById('mountain-gl-canvas');
+        const fallback = document.getElementById('fallback-backdrop');
+        if (!canvas) return;
+
+        const gl = canvas.getContext('webgl2', {
+          alpha: false,
+          antialias: false,
+          depth: false,
+          stencil: false,
+          powerPreference: 'high-performance'
+        });
+
+        if (!gl) return;
+
+        const extFloat = gl.getExtension('EXT_color_buffer_float');
+        gl.getExtension('OES_texture_float_linear');
+        gl.getExtension('OES_texture_half_float_linear');
+
+        const texInternalFormat = extFloat ? gl.RGBA16F : gl.RGBA8;
+        const texType = extFloat ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;
+        const texFilter = gl.LINEAR;
+
+        /* --- Shared Fullscreen Quad Vertex Shader --- */
+        const baseVS = `#version 300 es
+          in vec2 aPos;
+          out vec2 vUv;
+          void main() {
+            vUv = aPos * 0.5 + 0.5;
+            gl_Position = vec4(aPos, 0.0, 1.0);
+          }
+        `;
+
+        /* --- 1. Splat Velocity / Dye Shader --- */
+        const splatFS = `#version 300 es
+          precision highp float;
+          in vec2 vUv;
+          out vec4 fragColor;
+          uniform sampler2D uTarget;
+          uniform float uAspect;
+          uniform vec2 uPoint;
+          uniform vec3 uValue;
+          uniform float uRadius;
+          void main() {
+            vec2 p = vUv - uPoint;
+            p.x *= uAspect;
+            float splat = exp(-dot(p, p) / max(uRadius, 0.0001));
+            vec3 base = texture(uTarget, vUv).xyz;
+            fragColor = vec4(base + splat * uValue, 1.0);
+          }
+        `;
+
+        /* --- 2. Radial Tap Burst Shader --- */
+        const burstFS = `#version 300 es
+          precision highp float;
+          in vec2 vUv;
+          out vec4 fragColor;
+          uniform sampler2D uTarget;
+          uniform float uAspect;
+          uniform vec2 uPoint;
+          uniform float uForce;
+          uniform float uRadius;
+          uniform float uIsDye;
+          void main() {
+            vec2 p = vUv - uPoint;
+            p.x *= uAspect;
+            float d = length(p);
+            float ring = exp(-pow((d - 0.028) / max(uRadius * 12.0, 0.018), 2.0));
+            vec2 dir = d > 0.0001 ? normalize(p) : vec2(0.0);
+            vec3 base = texture(uTarget, vUv).xyz;
+            vec3 add = uIsDye > 0.5
+              ? vec3(ring * 0.65)
+              : vec3(dir * ring * uForce, 0.0);
+            fragColor = vec4(base + add, 1.0);
+          }
+        `;
+
+        /* --- 3. Curl Shader --- */
+        const curlFS = `#version 300 es
+          precision highp float;
+          in vec2 vUv;
+          out vec4 fragColor;
+          uniform sampler2D uVelocity;
+          uniform vec2 uTexelSize;
+          void main() {
+            float L = texture(uVelocity, vUv - vec2(uTexelSize.x, 0.0)).y;
+            float R = texture(uVelocity, vUv + vec2(uTexelSize.x, 0.0)).y;
+            float T = texture(uVelocity, vUv + vec2(0.0, uTexelSize.y)).x;
+            float B = texture(uVelocity, vUv - vec2(0.0, uTexelSize.y)).x;
+            float vorticity = 0.5 * (R - L - T + B);
+            fragColor = vec4(vorticity, 0.0, 0.0, 1.0);
+          }
+        `;
+
+        /* --- 4. Vorticity Confinement + Ambient Alpine Wind Shader --- */
+        const vorticityFS = `#version 300 es
+          precision highp float;
+          in vec2 vUv;
+          out vec4 fragColor;
+          uniform sampler2D uVelocity;
+          uniform sampler2D uCurl;
+          uniform vec2 uTexelSize;
+          uniform float uCurlStrength;
+          uniform float uDt;
+          uniform float uTime;
+          uniform float uWind;
+          void main() {
+            float L = texture(uCurl, vUv - vec2(uTexelSize.x, 0.0)).x;
+            float R = texture(uCurl, vUv + vec2(uTexelSize.x, 0.0)).x;
+            float T = texture(uCurl, vUv + vec2(0.0, uTexelSize.y)).x;
+            float B = texture(uCurl, vUv - vec2(0.0, uTexelSize.y)).x;
+            float C = texture(uCurl, vUv).x;
+
+            vec2 force = 0.5 * vec2(abs(T) - abs(B), abs(L) - abs(R));
+            force /= length(force) + 0.0001;
+            force *= uCurlStrength * C;
+
+            // Gentle continuous ambient upward-right alpine wind current
+            float band = smoothstep(0.18, 0.58, vUv.y) * smoothstep(0.92, 0.45, vUv.y);
+            float gust = 0.6 + 0.4 * sin(uTime * 0.55 + vUv.x * 4.5 + vUv.y * 2.5);
+            vec2 windForce = vec2(0.28, 0.14) * uWind * band * gust;
+
+            vec2 vel = texture(uVelocity, vUv).xy + (force + windForce) * uDt;
+            vel = clamp(vel, vec2(-18.0), vec2(18.0));
+            fragColor = vec4(vel, 0.0, 1.0);
+          }
+        `;
+
+        /* --- 5. Divergence Shader --- */
+        const divergenceFS = `#version 300 es
+          precision highp float;
+          in vec2 vUv;
+          out vec4 fragColor;
+          uniform sampler2D uVelocity;
+          uniform vec2 uTexelSize;
+          void main() {
+            float L = texture(uVelocity, vUv - vec2(uTexelSize.x, 0.0)).x;
+            float R = texture(uVelocity, vUv + vec2(uTexelSize.x, 0.0)).x;
+            float T = texture(uVelocity, vUv + vec2(0.0, uTexelSize.y)).y;
+            float B = texture(uVelocity, vUv - vec2(0.0, uTexelSize.y)).y;
+            float div = 0.5 * (R - L + T - B);
+            fragColor = vec4(div, 0.0, 0.0, 1.0);
+          }
+        `;
+
+        /* --- 6. Jacobi Pressure Solver Shader --- */
+        const pressureFS = `#version 300 es
+          precision highp float;
+          in vec2 vUv;
+          out vec4 fragColor;
+          uniform sampler2D uPressure;
+          uniform sampler2D uDivergence;
+          uniform vec2 uTexelSize;
+          void main() {
+            float L = texture(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x;
+            float R = texture(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x;
+            float T = texture(uPressure, vUv + vec2(0.0, uTexelSize.y)).x;
+            float B = texture(uPressure, vUv - vec2(0.0, uTexelSize.y)).x;
+            float div = texture(uDivergence, vUv).x;
+            float p = (L + R + B + T - div) * 0.25;
+            fragColor = vec4(p, 0.0, 0.0, 1.0);
+          }
+        `;
+
+        /* --- 7. Gradient Subtract Shader --- */
+        const gradSubFS = `#version 300 es
+          precision highp float;
+          in vec2 vUv;
+          out vec4 fragColor;
+          uniform sampler2D uPressure;
+          uniform sampler2D uVelocity;
+          uniform vec2 uTexelSize;
+          void main() {
+            float L = texture(uPressure, vUv - vec2(uTexelSize.x, 0.0)).x;
+            float R = texture(uPressure, vUv + vec2(uTexelSize.x, 0.0)).x;
+            float T = texture(uPressure, vUv + vec2(0.0, uTexelSize.y)).x;
+            float B = texture(uPressure, vUv - vec2(0.0, uTexelSize.y)).x;
+            vec2 vel = texture(uVelocity, vUv).xy - 0.5 * vec2(R - L, T - B);
+            fragColor = vec4(vel, 0.0, 1.0);
+          }
+        `;
+
+        /* --- 8. Semi-Lagrangian Advection Shader --- */
+        const advectFS = `#version 300 es
+          precision highp float;
+          in vec2 vUv;
+          out vec4 fragColor;
+          uniform sampler2D uVelocity;
+          uniform sampler2D uSource;
+          uniform vec2 uTexelSize;
+          uniform float uDt;
+          uniform float uDissipation;
+          void main() {
+            vec2 coord = vUv - uDt * texture(uVelocity, vUv).xy * uTexelSize * 28.0;
+            vec4 result = texture(uSource, clamp(coord, vec2(0.001), vec2(0.999)));
+            float decay = pow(uDissipation, uDt * 60.0);
+            fragColor = result * decay;
+          }
+        `;
+
+        /* --- 9. Final Composite Shader: Sky-Suppressed Monochrome + 2.5D Depth + Fluid Refraction + Spindrift --- */
+        const compositeFS = `#version 300 es
+          precision highp float;
+          in vec2 vUv;
+          out vec4 fragColor;
+
+          uniform sampler2D uPhoto;
+          uniform sampler2D uVelocity;
+          uniform sampler2D uDye;
+          uniform vec2 uResolution;
+          uniform vec2 uImageSize;
+          uniform vec2 uPointer;
+          uniform float uScroll;
+          uniform float uTime;
+          uniform float uRefraction;
+          uniform float uMistWake;
+          uniform float uParallax;
+          uniform float uBreathing;
+          uniform float uSpindrift;
+          uniform float uContrast;
+          uniform float uBrightness;
+          uniform float uSkySuppression;
+          uniform float uReducedMotion;
+
+          float hash(vec2 p) {
+            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+          }
+
+          float noise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            return mix(
+              mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+              mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+              u.y
+            );
+          }
+
+          float fbm(vec2 p) {
+            float v = 0.0;
+            float a = 0.5;
+            for (int i = 0; i < 4; i++) {
+              v += a * noise(p);
+              p = p * 2.04 + vec2(3.1, 1.7);
+              a *= 0.5;
+            }
+            return v;
+          }
+
+          // Aspect-ratio cover mapping framing the snow-capped summit heroically
+          vec2 coverUV(vec2 uv) {
+            float screenAspect = uResolution.x / max(uResolution.y, 1.0);
+            float imgAspect = uImageSize.x / max(uImageSize.y, 1.0);
+            vec2 scale = vec2(1.0);
+            if (screenAspect > imgAspect) {
+              scale.y = imgAspect / screenAspect;
+            } else {
+              scale.x = screenAspect / imgAspect;
+            }
+            // Anchor summit slightly above vertical center (0.34 from top -> 0.66 in GL Y)
+            vec2 centered = (uv - vec2(0.5, 0.52)) * scale + vec2(0.5, 0.56);
+            return centered;
+          }
+
+          // Compute monochrome chiaroscuro + sky mask directly from RGB
+          vec2 gradeMountain(vec3 rgb) {
+            // Blue sky has strong B relative to R; sunlit snow/rock has balanced or warm R >= B
+            float blueExcess = max(0.0, rgb.b - rgb.r * 0.92 - rgb.g * 0.08);
+            float skyMask = smoothstep(0.04, 0.24, blueExcess);
+
+            // Warm-weighted luminance to make sunlit snow ridges gleam
+            float lum = dot(rgb, vec3(0.42, 0.44, 0.14));
+            lum *= (1.0 - skyMask * clamp(uSkySuppression * 0.42, 0.0, 1.0));
+            // Extra suppression for pure sky regions
+            lum = mix(lum, 0.0, smoothstep(0.14, 0.34, blueExcess));
+
+            // High-contrast fine-art S-curve
+            lum = clamp((lum - 0.5) * uContrast + 0.5, 0.0, 1.0);
+            lum = pow(lum, 1.18) * uBrightness;
+            return vec2(lum, 1.0 - skyMask);
+          }
+
+          void main() {
+            // Subtle breathing micro-scale + scroll-driven ascent & zoom
+            float breathe = (1.0 - uReducedMotion) * sin(uTime * 0.38) * uBreathing;
+            float zoom = 1.045 + uScroll * 0.08 + breathe;
+            vec2 uv = (vUv - 0.5) / zoom + 0.5;
+            uv.y -= uScroll * 0.085;
+
+            vec2 baseImgUV = coverUV(uv);
+
+            // 1. Luminance + elevation 2.5D depth relief sample
+            vec3 rawSample = texture(uPhoto, clamp(baseImgUV, vec2(0.002), vec2(0.998))).rgb;
+            vec2 baseGrade = gradeMountain(rawSample);
+            float depthMap = clamp(baseGrade.x * 0.72 + baseGrade.y * 0.28, 0.0, 1.0);
+
+            // 2.5D stereoscopic pointer parallax offset
+            vec2 parallaxOffset = (1.0 - uReducedMotion) * uPointer * (depthMap - 0.35) * uParallax;
+
+            // 2. Navier-Stokes fluid velocity refraction & dye wake
+            vec2 vel = texture(uVelocity, vUv).xy;
+            float dye = texture(uDye, vUv).x;
+            vec2 fluidOffset = (1.0 - uReducedMotion) * vel * uRefraction * (0.45 + 0.55 * baseGrade.y);
+
+            vec2 displacedUV = clamp(baseImgUV - parallaxOffset - fluidOffset, vec2(0.002), vec2(0.998));
+
+            // Subtle scroll-driven softening as user enters below-the-fold text
+            vec3 col = texture(uPhoto, displacedUV).rgb;
+            if (uScroll > 0.02) {
+              float blurR = uScroll * 0.0032;
+              vec3 b1 = texture(uPhoto, clamp(displacedUV + vec2(blurR, blurR), vec2(0.002), vec2(0.998))).rgb;
+              vec3 b2 = texture(uPhoto, clamp(displacedUV + vec2(-blurR, blurR), vec2(0.002), vec2(0.998))).rgb;
+              vec3 b3 = texture(uPhoto, clamp(displacedUV + vec2(blurR, -blurR), vec2(0.002), vec2(0.998))).rgb;
+              vec3 b4 = texture(uPhoto, clamp(displacedUV + vec2(-blurR, -blurR), vec2(0.002), vec2(0.998))).rgb;
+              col = mix(col, (col + b1 + b2 + b3 + b4) * 0.2, uScroll * 0.75);
+            }
+
+            vec2 graded = gradeMountain(col);
+            float luma = graded.x;
+            float mountainMask = graded.y;
+
+            // Fine liquid-glass specular edge highlight along fluid shear
+            float velMag = length(vel);
+            float specular = smoothstep(0.06, 0.9, velMag) * (0.14 + 0.22 * luma) * (1.0 - uReducedMotion);
+            float mistWake = clamp(dye, 0.0, 1.0) * uMistWake * (0.35 + 0.65 * mountainMask) * (1.0 - uReducedMotion);
+
+            // 3. Domain-warped procedural alpine spindrift drifting off bright peak ridges
+            vec2 windUV = vUv * vec2(3.6, 2.8) - vec2(uTime * 0.045, uTime * 0.018);
+            vec2 warp = vec2(
+              fbm(windUV + vec2(1.4, uTime * 0.02)),
+              fbm(windUV + vec2(5.2, -uTime * 0.015))
+            );
+            float plume = fbm(windUV + warp * 1.4 - vel * 0.45);
+            float ridgeZone = smoothstep(0.28, 0.78, luma) * smoothstep(0.25, 0.62, vUv.y);
+            float spindrift = smoothstep(0.48, 0.86, plume) * ridgeZone * uSpindrift * (1.0 - uReducedMotion);
+
+            float finalVal = clamp(luma + specular + mistWake + spindrift, 0.0, 1.0);
+
+            // 4. Seamless obsidian #070707 vignettes protecting diagonal poster typography
+            // Top sky melt
+            float topFade = smoothstep(0.98, 0.62, vUv.y);
+            // Bottom edge melt
+            float bottomFade = smoothstep(0.0, 0.34, vUv.y);
+            // Lower-left brand block scrim
+            vec2 leftDelta = (vUv - vec2(0.14, 0.22)) * vec2(1.4, 1.6);
+            float leftScrim = 1.0 - 0.68 * exp(-dot(leftDelta, leftDelta) * 2.8);
+            // Outer radial framing
+            float radial = 1.0 - smoothstep(0.36, 0.96, length((vUv - vec2(0.52, 0.50)) * vec2(1.15, 1.05)));
+
+            float vignette = (0.28 + 0.72 * radial) * (0.25 + 0.75 * topFade) * (0.18 + 0.82 * bottomFade) * leftScrim;
+            // Deepen shadow on scroll so below-the-fold editorial typography stays crisp
+            float scrollDim = 1.0 - uScroll * 0.56;
+
+            vec3 obsidian = vec3(0.02745); // #070707
+            vec3 silver = vec3(0.955);     // #F4F4F4
+            vec3 finalColor = mix(obsidian, silver, clamp(finalVal * vignette * scrollDim, 0.0, 1.0));
+
+            fragColor = vec4(finalColor, 1.0);
+          }
+        `;
+
+        function compileShader(type, src) {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+            gl.deleteShader(s);
+            return null;
+          }
+          return s;
+        }
+
+        function createProgram(fsSource) {
+          const vs = compileShader(gl.VERTEX_SHADER, baseVS);
+          const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
+          if (!vs || !fs) return null;
+          const prog = gl.createProgram();
+          gl.attachShader(prog, vs);
+          gl.attachShader(prog, fs);
+          gl.linkProgram(prog);
+          if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+
+          const uniforms = {};
+          const count = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS);
+          for (let i = 0; i < count; i++) {
+            const info = gl.getActiveUniform(prog, i);
+            uniforms[info.name] = gl.getUniformLocation(prog, info.name);
+          }
+          return { program: prog, uniforms };
+        }
+
+        const programs = {
+          splat: createProgram(splatFS),
+          burst: createProgram(burstFS),
+          curl: createProgram(curlFS),
+          vorticity: createProgram(vorticityFS),
+          divergence: createProgram(divergenceFS),
+          pressure: createProgram(pressureFS),
+          gradSub: createProgram(gradSubFS),
+          advect: createProgram(advectFS),
+          composite: createProgram(compositeFS)
+        };
+
+        if (Object.values(programs).some((p) => !p)) return;
+
+        // Shared fullscreen quad VAO
+        const quadVAO = gl.createVertexArray();
+        gl.bindVertexArray(quadVAO);
+        const quadBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+
+        function createFBO(w, h) {
+          const tex = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, texFilter);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, texFilter);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texImage2D(gl.TEXTURE_2D, 0, texInternalFormat, w, h, 0, gl.RGBA, texType, null);
+
+          const fbo = gl.createFramebuffer();
+          gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+          gl.viewport(0, 0, w, h);
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          return { tex, fbo, width: w, height: h };
+        }
+
+        function createDoubleFBO(w, h) {
+          let fbo1 = createFBO(w, h);
+          let fbo2 = createFBO(w, h);
+          return {
+            width: w,
+            height: h,
+            get read() { return fbo1; },
+            get write() { return fbo2; },
+            swap() { const t = fbo1; fbo1 = fbo2; fbo2 = t; }
+          };
+        }
+
+        let simW = 256;
+        let simH = 256;
+        let velocity, dye, curlFBO, divergenceFBO, pressure;
+
+        function initSimBuffers() {
+          const isMobile = window.innerWidth < 768;
+          const baseRes = isMobile ? CONFIG.fluid.simResMobile : CONFIG.fluid.simResDesktop;
+          const aspect = window.innerWidth / Math.max(window.innerHeight, 1);
+          simW = aspect >= 1 ? Math.round(baseRes * Math.min(aspect, 1.8)) : baseRes;
+          simH = aspect >= 1 ? baseRes : Math.round(baseRes / Math.max(aspect, 0.55));
+
+          velocity = createDoubleFBO(simW, simH);
+          dye = createDoubleFBO(simW, simH);
+          curlFBO = createFBO(simW, simH);
+          divergenceFBO = createFBO(simW, simH);
+          pressure = createDoubleFBO(simW, simH);
+        }
+
+        function resizeCanvas() {
+          const dpr = MAX_DPR();
+          canvas.width = Math.floor(window.innerWidth * dpr);
+          canvas.height = Math.floor(window.innerHeight * dpr);
+          initSimBuffers();
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        function bindTex(unit, tex) {
+          gl.activeTexture(gl.TEXTURE0 + unit);
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          return unit;
+        }
+
+        function blit(target) {
+          if (target) {
+            gl.bindFramebuffer(gl.FRAMEBUFFER, target.fbo);
+            gl.viewport(0, 0, target.width, target.height);
+          } else {
+            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+            gl.viewport(0, 0, canvas.width, canvas.height);
+          }
+          gl.bindVertexArray(quadVAO);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+
+        /* --- Load Uploaded Mountain Photograph as GPU Texture --- */
+        const photoTex = gl.createTexture();
+        const imgSize = { w: 1200, h: 1800 };
+        let textureLoaded = false;
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          imgSize.w = img.naturalWidth || 1200;
+          imgSize.h = img.naturalHeight || 1800;
+          gl.bindTexture(gl.TEXTURE_2D, photoTex);
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+          textureLoaded = true;
+          if (fallback) fallback.classList.add('is-webgl-ready');
+          if (REDUCED_MOTION) renderComposite(0);
+        };
+        img.src = CONFIG.imageSrc;
+
+        function stepFluid(dt, elapsed) {
+          const aspect = canvas.width / Math.max(canvas.height, 1);
+          const texelX = 1.0 / simW;
+          const texelY = 1.0 / simH;
+
+          // 1. Pointer splats
+          while (STATE.pendingSplats.length > 0) {
+            const s = STATE.pendingSplats.shift();
+            const p = programs.splat;
+            gl.useProgram(p.program);
+            gl.uniform1f(p.uniforms.uAspect, aspect);
+            gl.uniform2f(p.uniforms.uPoint, s.x, s.y);
+            gl.uniform1f(p.uniforms.uRadius, CONFIG.fluid.splatRadius);
+
+            gl.uniform1i(p.uniforms.uTarget, bindTex(0, velocity.read.tex));
+            gl.uniform3f(p.uniforms.uValue, s.dx, s.dy, 0.0);
+            blit(velocity.write);
+            velocity.swap();
+
+            const speed = Math.min(Math.hypot(s.dx, s.dy) * 0.42, 0.85);
+            gl.uniform1i(p.uniforms.uTarget, bindTex(0, dye.read.tex));
+            gl.uniform3f(p.uniforms.uValue, speed, speed, speed);
+            blit(dye.write);
+            dye.swap();
+          }
+
+          // 2. Radial click/tap bursts
+          while (STATE.pendingBursts.length > 0) {
+            const b = STATE.pendingBursts.shift();
+            const p = programs.burst;
+            gl.useProgram(p.program);
+            gl.uniform1f(p.uniforms.uAspect, aspect);
+            gl.uniform2f(p.uniforms.uPoint, b.x, b.y);
+            gl.uniform1f(p.uniforms.uForce, CONFIG.fluid.burstForce);
+            gl.uniform1f(p.uniforms.uRadius, CONFIG.fluid.splatRadius);
+
+            gl.uniform1f(p.uniforms.uIsDye, 0.0);
+            gl.uniform1i(p.uniforms.uTarget, bindTex(0, velocity.read.tex));
+            blit(velocity.write);
+            velocity.swap();
+
+            gl.uniform1f(p.uniforms.uIsDye, 1.0);
+            gl.uniform1i(p.uniforms.uTarget, bindTex(0, dye.read.tex));
+            blit(dye.write);
+            dye.swap();
+          }
+
+          // 3. Curl
+          {
+            const p = programs.curl;
+            gl.useProgram(p.program);
+            gl.uniform2f(p.uniforms.uTexelSize, texelX, texelY);
+            gl.uniform1i(p.uniforms.uVelocity, bindTex(0, velocity.read.tex));
+            blit(curlFBO);
+          }
+
+          // 4. Vorticity confinement + ambient alpine wind
+          {
+            const p = programs.vorticity;
+            gl.useProgram(p.program);
+            gl.uniform2f(p.uniforms.uTexelSize, texelX, texelY);
+            gl.uniform1i(p.uniforms.uVelocity, bindTex(0, velocity.read.tex));
+            gl.uniform1i(p.uniforms.uCurl, bindTex(1, curlFBO.tex));
+            gl.uniform1f(p.uniforms.uCurlStrength, CONFIG.fluid.curlStrength);
+            gl.uniform1f(p.uniforms.uDt, dt);
+            gl.uniform1f(p.uniforms.uTime, elapsed);
+            gl.uniform1f(p.uniforms.uWind, CONFIG.wind.ambientSpeed);
+            blit(velocity.write);
+            velocity.swap();
+          }
+
+          // 5. Divergence
+          {
+            const p = programs.divergence;
+            gl.useProgram(p.program);
+            gl.uniform2f(p.uniforms.uTexelSize, texelX, texelY);
+            gl.uniform1i(p.uniforms.uVelocity, bindTex(0, velocity.read.tex));
+            blit(divergenceFBO);
+          }
+
+          // 6. Jacobi Pressure Projection
+          {
+            const p = programs.pressure;
+            gl.useProgram(p.program);
+            gl.uniform2f(p.uniforms.uTexelSize, texelX, texelY);
+            gl.uniform1i(p.uniforms.uDivergence, bindTex(1, divergenceFBO.tex));
+            for (let i = 0; i < CONFIG.fluid.pressureIterations; i++) {
+              gl.uniform1i(p.uniforms.uPressure, bindTex(0, pressure.read.tex));
+              blit(pressure.write);
+              pressure.swap();
+            }
+          }
+
+          // 7. Gradient Subtract
+          {
+            const p = programs.gradSub;
+            gl.useProgram(p.program);
+            gl.uniform2f(p.uniforms.uTexelSize, texelX, texelY);
+            gl.uniform1i(p.uniforms.uPressure, bindTex(0, pressure.read.tex));
+            gl.uniform1i(p.uniforms.uVelocity, bindTex(1, velocity.read.tex));
+            blit(velocity.write);
+            velocity.swap();
+          }
+
+          // 8. Advect Velocity & Dye
+          {
+            const p = programs.advect;
+            gl.useProgram(p.program);
+            gl.uniform2f(p.uniforms.uTexelSize, texelX, texelY);
+            gl.uniform1f(p.uniforms.uDt, dt);
+
+            gl.uniform1f(p.uniforms.uDissipation, CONFIG.fluid.velocityDissipation);
+            gl.uniform1i(p.uniforms.uVelocity, bindTex(0, velocity.read.tex));
+            gl.uniform1i(p.uniforms.uSource, bindTex(1, velocity.read.tex));
+            blit(velocity.write);
+            velocity.swap();
+
+            gl.uniform1f(p.uniforms.uDissipation, CONFIG.fluid.dyeDissipation);
+            gl.uniform1i(p.uniforms.uVelocity, bindTex(0, velocity.read.tex));
+            gl.uniform1i(p.uniforms.uSource, bindTex(1, dye.read.tex));
+            blit(dye.write);
+            dye.swap();
+          }
+        }
+
+        function renderComposite(elapsed) {
+          if (!textureLoaded) return;
+          const p = programs.composite;
+          gl.useProgram(p.program);
+          gl.uniform1i(p.uniforms.uPhoto, bindTex(0, photoTex));
+          gl.uniform1i(p.uniforms.uVelocity, bindTex(1, velocity.read.tex));
+          gl.uniform1i(p.uniforms.uDye, bindTex(2, dye.read.tex));
+          gl.uniform2f(p.uniforms.uResolution, canvas.width, canvas.height);
+          gl.uniform2f(p.uniforms.uImageSize, imgSize.w, imgSize.h);
+          gl.uniform2f(p.uniforms.uPointer, STATE.pointerSmooth.x, STATE.pointerSmooth.y);
+          gl.uniform1f(p.uniforms.uScroll, STATE.scrollSmooth);
+          gl.uniform1f(p.uniforms.uTime, elapsed);
+          gl.uniform1f(p.uniforms.uRefraction, CONFIG.fluid.refractionStrength);
+          gl.uniform1f(p.uniforms.uMistWake, CONFIG.fluid.mistWakeStrength);
+          gl.uniform1f(p.uniforms.uParallax, CONFIG.depth.parallaxStrength);
+          gl.uniform1f(p.uniforms.uBreathing, CONFIG.depth.breathingAmp);
+          gl.uniform1f(p.uniforms.uSpindrift, CONFIG.wind.spindriftStrength);
+          gl.uniform1f(p.uniforms.uContrast, CONFIG.grade.contrast);
+          gl.uniform1f(p.uniforms.uBrightness, CONFIG.grade.brightness);
+          gl.uniform1f(p.uniforms.uSkySuppression, CONFIG.grade.skySuppression);
+          gl.uniform1f(p.uniforms.uReducedMotion, REDUCED_MOTION ? 1.0 : 0.0);
+          blit(null);
+        }
+
+        if (REDUCED_MOTION) return;
+
+        let lastTime = performance.now();
+        let elapsed = 0;
+
+        function animate(now) {
+          requestAnimationFrame(animate);
+          if (!STATE.visible || !textureLoaded) return;
+
+          const dt = Math.min((now - lastTime) / 1000, 0.05);
+          lastTime = now;
+          elapsed += dt;
+
+          const maxScroll = Math.max(window.innerHeight * 1.5, 1);
+          STATE.scrollTarget = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+
+          const pDamp = 1 - Math.exp(-CONFIG.depth.pointerDamping * dt);
+          const sDamp = 1 - Math.exp(-CONFIG.depth.scrollDamping * dt);
+          STATE.pointerSmooth.x += (STATE.pointerTarget.x - STATE.pointerSmooth.x) * pDamp;
+          STATE.pointerSmooth.y += (STATE.pointerTarget.y - STATE.pointerSmooth.y) * pDamp;
+          STATE.scrollSmooth += (STATE.scrollTarget - STATE.scrollSmooth) * sDamp;
+
+          stepFluid(dt, elapsed);
+          renderComposite(elapsed);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      /* =======================================================================
+         SCROLL-TRIGGERED FADE-UP REVEALS
+         ======================================================================= */
+      function initScrollReveals() {
+        const els = document.querySelectorAll('.reveal');
+        if (REDUCED_MOTION || !('IntersectionObserver' in window)) {
+          els.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14 }
+        );
+
+        els.forEach((el) => observer.observe(el));
+      }
+
+      /* =======================================================================
+         MINIMAL CONTACT FORM INTERACTION
+         ======================================================================= */
+      function initContactForm() {
+        const form = document.getElementById('inquiry-form');
+        const statusEl = document.getElementById('form-status');
+        const confirmEl = document.getElementById('form-confirmation');
+        const confirmCopy = document.getElementById('confirm-copy');
+        const resetBtn = document.getElementById('reset-form-btn');
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = form.name.value.trim();
+          const email = form.email.value.trim();
+          const brief = form.brief.value.trim();
+
+          if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || brief.length < 6) {
+            statusEl.textContent = 'Please complete your name, valid email, and brief.';
+            statusEl.classList.add('is-error');
+            return;
+          }
+
+          statusEl.textContent = '';
+          statusEl.classList.remove('is-error');
+          form.style.display = 'none';
+          confirmCopy.textContent = `Thank you, ${name}. We have logged your brief and will respond to ${email} within one business day.`;
+          confirmEl.classList.add('is-visible');
+        });
+
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          form.style.display = 'flex';
+          confirmEl.classList.remove('is-visible');
+        });
+      }
+
+      window.addEventListener('load', () => {
+        initMountainWebGL();
+        initScrollReveals();
+        initContactForm();
+      });
+    })();
+  </script>
+</body>
+</html>
